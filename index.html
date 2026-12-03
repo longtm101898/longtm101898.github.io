@@ -209,6 +209,11 @@
         -webkit-font-smoothing: antialiased;
       }
 
+      main,
+      .colophon {
+        overflow-wrap: anywhere;
+      }
+
       a {
         color: inherit;
       }
@@ -361,6 +366,13 @@
         align-items: center;
         gap: 1rem;
         margin-bottom: 1.25rem;
+      }
+
+      @container (max-width: 16rem) {
+        .intro {
+          flex-direction: column;
+          align-items: flex-start;
+        }
       }
 
       .portrait {
@@ -1910,7 +1922,7 @@
         is the demo:
         <a href="https://github.com/longtm101898/longtm101898.github.io"
           >view source on GitHub</a
-        >. Last updated <time datetime="2026-11">November 2026</time>.
+        >. Last updated <time datetime="2026-12-03">December 2026</time>.
       </p>
       <dl class="facts">
         <div>
