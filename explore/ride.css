@@ -1,0 +1,158 @@
+@font-face{font-family:Atkinson;src:url(../fonts/atkinson-hyperlegible-next-latin.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:dark;background:#0c1922;color:#faf2df;--muted:#bdd0d4;--line:#3c5156;--accent:#f7d68e;--ink:#142329;--font:Atkinson,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;font:100%/1.5 var(--font);scrollbar-color:#4b676d #0c1922;scrollbar-gutter:stable}
+*{box-sizing:border-box}body{margin:0;min-width:0;background:radial-gradient(ellipse at 75% 0,#19303b,transparent 55%)}a{color:inherit}button{font:inherit;cursor:pointer}[hidden]{display:none!important}
+:where(a,button):focus-visible{outline:3px solid #ffdc91;outline-offset:4px}
+.skip{position:fixed;top:.65rem;left:.65rem;z-index:4;padding:.6rem .8rem;background:#ffdf9b;color:#122128;transform:translateY(-160%)}.skip:focus{transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.frame{width:min(100% - 4rem,1250px);margin-inline:auto}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:1px solid var(--line);min-height:68px}
+.identity{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;min-height:44px;font-weight:780;font-size:1.05rem}
+.ticket-mark{display:grid;place-content:center;width:2.1rem;height:1.67rem;border:1px solid #987f54;border-radius:.23rem;color:var(--accent);font:700 .75rem/1 var(--mono)}
+.mast nav{display:flex;gap:1rem}.mast nav a,.foot a{min-height:44px;display:inline-flex;align-items:center;text-decoration-color:#789097;text-underline-offset:3px}
+.welcome{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,.75fr);gap:1rem 2rem;align-items:end;padding:clamp(1.45rem,4.85vh,3.8rem) 0 1.6rem}
+.eyebrow,.station{font:690 .77rem/1.35 var(--mono);letter-spacing:.075em;color:#e1bc75;margin:0}
+.eyebrow .separator,.station span{color:#9f8480;margin-inline:.2em}
+.welcome h1{font-size:clamp(3.1rem,7.55vw,7.1rem);font-weight:810;letter-spacing:-.073em;line-height:.9;margin:.38rem 0 0;text-wrap:balance}
+.welcome h1 span{color:var(--accent)}
+.intro p{margin:0;color:var(--muted);font-size:clamp(1.03rem,1.59vw,1.24rem);line-height:1.38;max-width:37ch;text-wrap:pretty;padding-bottom:.2rem}
+.ride{border:1px solid #4a6267;border-radius:.62rem;overflow:hidden;background:#11242c;box-shadow:0 26px 80px #030c15a0}
+.platform{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,3.15fr);align-items:stretch;min-height:61px;border-bottom:1px solid #4a6267}
+.line-name{display:flex;align-items:center;gap:.45rem;margin:0;padding:.5rem .8rem;font-weight:735;font-size:.9rem;line-height:1.14}
+.line-name span{display:grid;place-items:center;border-radius:50%;width:1.43rem;height:1.43rem;flex:none;font:800 .66rem/1 var(--mono);color:#17242b;background:#fae0a5}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0}
+.route a{display:flex;align-items:center;justify-content:center;min-height:48px;gap:.53rem;padding:.45rem .34rem;text-decoration:none;color:#d1dfe0;font-weight:730;line-height:1.11;text-align:center;border-left:1px solid #3b535b}
+.route a span{min-width:0;overflow-wrap:anywhere}
+.route a:hover{background:#223943}.route a[aria-current]{background:#233942;color:#ffe3a3;box-shadow:inset 0 -3px #e9c57e}
+.route a:focus-visible{outline-offset:-5px}.route i{font:650 .67rem/1 var(--mono);color:inherit;font-style:normal;border:1px solid #80918c;border-radius:2px;padding:.17em .23em}
+.deck{display:grid;grid-template-columns:minmax(252px,.75fr) minmax(0,1.55fr);grid-template-areas:'story scene';min-width:0}
+.scene-panel{grid-area:scene;display:grid;grid-template:1fr auto / minmax(0,1fr);min-width:0}
+.stories{grid-area:story;background:#17272d;padding:clamp(1.03rem,2.35vw,1.95rem);border-right:1px solid #42585c;display:grid;align-items:center;min-width:0}
+.story + .story{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid #43575f}
+.story[hidden]+.story:not([hidden]){margin-top:0;padding-top:0;border-top:0}
+.story h2{font-weight:780;font-size:clamp(1.63rem,3.45vw,2.78rem);line-height:.99;letter-spacing:-.042em;margin:.48rem 0 .72rem;max-width:15ch}
+.story p:not(.station){font-size:1.03rem;line-height:1.37;color:#e3e9e3;max-width:40ch;margin:0}
+.story p.detail{margin-top:.65rem;color:#bfcfd0;font-size:.97rem}
+.story a{display:inline-flex;min-height:44px;align-items:center;color:#ffe3a6;text-underline-offset:3px}
+.landscape{--sky:#4e6e76;--light:#ffdb99;--hill:#48676c;--far:#304f59;--stop-x-0:29%;--stop-x-1:43%;--stop-x-2:57%;--stop-x-3:67.5%;--x:var(--stop-x-0);--relief-x:0%;--alt:0%;--skyline:0%;--sleeper:0px;--line-progress:0%;--signal-shift:0%;--ride-time:980ms;--travel:cubic-bezier(.33,.22,.28,1);position:relative;width:100%;min-width:0;min-height:300px;aspect-ratio:1.76;isolation:isolate;overflow:hidden;background-color:var(--sky);perspective:820px;perspective-origin:50% 61%;--car-height:clamp(25px,5.6vw,49px);--yaw:-21deg;--pitch:-14deg;--roll:-4.7deg;--lens:1.018}
+.landscape[data-stop="1"]{--sky:#9b674b;--light:#ffd5a1;--hill:#72574d;--far:#57454a;--x:var(--stop-x-1);--relief-x:-3.9%;--alt:.83%;--skyline:-1.6%;--sleeper:-48px;--line-progress:33.333%;--signal-shift:-10%;--yaw:-25deg;--pitch:-16deg;--roll:-6.5deg;--lens:1.04}
+.landscape[data-stop="2"]{--sky:#4a5677;--light:#d1d1ed;--hill:#4b5378;--far:#454966;--x:var(--stop-x-2);--relief-x:-7.5%;--alt:1.62%;--skyline:-2.8%;--sleeper:-96px;--line-progress:66.667%;--signal-shift:-19%;--yaw:-18deg;--pitch:-11deg;--roll:-2.95deg;--lens:1.03}
+.landscape[data-stop="3"]{--sky:#2a3b58;--light:#e4bd9b;--hill:#30425c;--far:#283a57;--x:var(--stop-x-3);--relief-x:-11.2%;--alt:2.25%;--skyline:-4%;--sleeper:-144px;--line-progress:100%;--signal-shift:-28%;--yaw:-24deg;--pitch:-15deg;--roll:-5.8deg;--lens:1.065}
+.landscape::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#152c36 0 6%,transparent 17%),linear-gradient(180deg,#07192336 0%,#ffdfb02e 48%,#07182295 100%);z-index:0}
+.starfield{position:absolute;inset:4% 0 37%;background:radial-gradient(circle at 20% 18%,#fff2d7 0 1px,transparent 1.7px),radial-gradient(circle at 58% 24%,#f9e8bd 0 1px,transparent 1.5px),radial-gradient(circle at 73% 18%,#fff1d3 0 1px,transparent 1.7px),radial-gradient(circle at 81% 58%,#fae8c0 0 1px,transparent 1.7px),radial-gradient(circle at 8% 45%,#ecdcba 0 1px,transparent 1.5px);opacity:.14}
+[data-stop="3"] .starfield,[data-stop="2"] .starfield{opacity:.73}
+.sun{position:absolute;z-index:0;top:16%;left:68%;width:clamp(54px,14%,112px);aspect-ratio:1;border-radius:50%;background:var(--light);box-shadow:0 0 54px #ffe3a656;opacity:.88;transform:translate3d(calc(var(--skyline)*5),calc(var(--line-progress)*.25),0);transition:transform var(--ride-time) var(--travel)}
+.range{position:absolute;inset:39% -5% 27%;background:var(--hill);clip-path:polygon(0 44%,9% 39%,18% 22%,24% 32%,31% 42%,38% 24%,48% 14%,55% 41%,68% 37%,75% 20%,85% 34%,90% 48%,100% 26%,100% 100%,0 100%)}
+/* Four original reliefs share one local SVG. Only entering/leaving scenes fade.
+   This layer travels more than the far skyline, but less than the rail marks. */
+.city-far{position:absolute;left:-2%;width:118%;height:68%;bottom:13%;transform:translate3d(var(--skyline),0,0);transition:transform var(--ride-time) var(--travel)}
+.city-far .far{fill:var(--far);stroke:#bfbbb62b;stroke-width:1}
+.district{position:absolute;inset:0 -14% 0 -7%;transform:translate3d(var(--relief-x),0,0) scale(var(--lens));transition:transform var(--ride-time) var(--travel);pointer-events:none;transform-origin:50% 62%}
+.station-art{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden}
+[data-stop="0"] .city-waterfront,[data-stop="1"] .two-lines,[data-stop="2"] .ticket-hall,[data-stop="3"] .night-street{opacity:1;visibility:visible}
+.rail-floor{position:absolute;left:-14%;right:-14%;bottom:-6%;height:46%;background:linear-gradient(177deg,#394f53 0 19%,#233a40 26% 62%,#152c36 100%);border-top:2px solid #a9c0b687;transform:rotateX(54deg) rotateZ(3deg);box-shadow:0 -2px 9px #112d3d58;transform-origin:50% 50%;border-top-color:#91a8a285}
+.sleepers{position:absolute;inset:18% -156px 30%;background:repeating-linear-gradient(90deg,transparent 0 21px,#182b31 21px 23px,#546966 23px 29px,#31474c 29px 31px,transparent 31px 36px);transform:translate3d(var(--sleeper),0,0);transition:transform var(--ride-time) var(--travel);mask-image:linear-gradient(transparent,#000 15%,#000 80%,transparent)}
+.rail-floor i{display:block;position:absolute;width:100%;left:0;top:30%;height:2.6px;background:linear-gradient(#b8bcb0,#7f8983);box-shadow:0 2px #445556,0 4px #192831;opacity:.94}.rail-floor i+i{top:51%;opacity:.80}
+/* Near signals pass faster than the skyline; only the arrival lamp comes on. */
+.trackside{position:absolute;z-index:1;left:-7%;bottom:24%;width:132%;height:clamp(32px,6.9vw,66px);transform:translate3d(var(--signal-shift),0,0);transition:transform var(--ride-time) var(--travel);pointer-events:none}
+.trackside i{position:absolute;left:var(--lamp);bottom:0;width:clamp(2px,.4vw,4px);height:100%;border-radius:2px;background:linear-gradient(90deg,#9bada6 0,#43555a 37%,#1c3038 38%);box-shadow:3px 3px 5px #0c1d2773}
+.trackside i:nth-child(1){--lamp:12%}.trackside i:nth-child(2){--lamp:33%}.trackside i:nth-child(3){--lamp:54%}.trackside i:nth-child(4){--lamp:73%}.trackside i:nth-child(5){--lamp:91%}
+.trackside i::before,.trackside i::after{content:"";position:absolute;left:50%;transform:translateX(-50%);border-radius:.16rem}
+.trackside i::before{top:0;width:clamp(12px,2vw,20px);height:clamp(6px,.85vw,9px);background:#243242;border:1px solid #99aaa088}
+.trackside i::after{top:2px;width:clamp(8px,1.4vw,15px);height:clamp(2px,.4vw,4px);background:#ffe3a3;box-shadow:0 0 11px 2px #f8c16dad;opacity:0;transition:opacity 95ms ease-out}
+.landscape[data-arrived="0"] .trackside i:nth-child(1)::after,
+.landscape[data-arrived="1"] .trackside i:nth-child(2)::after,
+.landscape[data-arrived="2"] .trackside i:nth-child(3)::after,
+.landscape[data-arrived="3"] .trackside i:nth-child(4)::after{opacity:1}
+.train-run{position:absolute;z-index:2;inset:0;pointer-events:none;transform:translate3d(var(--x),var(--alt),0);transition:transform var(--ride-time) var(--travel);transform-style:preserve-3d}
+/* Wheel height follows the near rail plane; body roll keeps axles parallel when yaw changes. */
+.train{position:absolute;left:0;top:calc(82.3% - var(--car-height) - 3px);width:51%;max-width:422px;display:flex;gap:2.2%;align-items:end;transform-style:preserve-3d;transform:translate3d(-50%,0,0) rotateX(var(--pitch)) rotateY(var(--yaw)) rotateZ(var(--roll));transform-origin:50% 100%;transition:transform var(--ride-time) var(--travel)}
+.car{position:relative;width:32%;height:var(--car-height);transform-style:preserve-3d;--depth:clamp(14px,3.6vw,32px);--wheel:clamp(3px,.72vw,8px)}
+/* Wheelsets are real visible surfaces, anchored above the near rail head. */
+.gear{position:absolute;bottom:-3px;left:8%;right:8%;height:20%;display:flex;align-items:flex-end;justify-content:space-between;transform:translateZ(-.4px)}
+.gear span{position:relative;width:25%;height:76%;background:linear-gradient(#30434b,#14262f 66%);border-radius:2px}
+.gear i{position:absolute;bottom:-1px;width:var(--wheel);height:var(--wheel);border-radius:50%;background:radial-gradient(circle,#e3c8a1 0 13%,#769094 22% 39%,#213645 45% 67%,#9aa6a1 73% 81%,#1e2d37 89%);box-shadow:0 1px 1px #09191e9c}
+.gear i:first-child{left:0}.gear i:last-child{right:0}
+.car .side{position:absolute;inset:0;border:1px solid #fff0cf;border-radius:2px;background:linear-gradient(180deg,#ffecc5 0 12%,#d7bc8b 12% 16%,#f4d6a2 16% 63%,#315a60 63% 75%,#203f47 75% 81%,#b19368 81% 85%,#18292f 85%);display:flex;align-items:flex-start;gap:7%;padding:9% 8%;box-shadow:0 6px 8px #081e2a7f}
+.car .side i{position:relative;width:23%;height:42%;display:block;background:linear-gradient(145deg,#b6d1c4 4%,#5c8a92 20%,#33596a 28% 55%,#244555 57%,#142c3c 95%);border:1px solid #26404b;border-radius:1px}
+.car .side i::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity 150ms ease-out;background:linear-gradient(145deg,#ecd7a7,#ba9569 31%,#6f786c 33%,#274550 90%)}
+.landscape[data-arrived="3"] .car .side i::after{opacity:1}
+.car .side b{font:740 clamp(.26rem,.75vw,.61rem)/1 var(--mono);color:#273d40;padding-top:1px}
+.car .roof{position:absolute;top:0;left:0;width:100%;height:var(--depth);transform-origin:top;transform:rotateX(-90deg);background:linear-gradient(90deg,transparent 9%,#9c92775c 10% 12%,transparent 13% 40%,#9c92775c 41% 55%,transparent 56% 86%,#9c927777 87% 89%,transparent 90%),linear-gradient(#ffe3ae,#cdb287 58%,#a98d6e);border:1px solid #fce5bc;border-radius:2px}
+.car .endface{position:absolute;top:0;right:0;width:var(--depth);height:100%;transform-origin:right;transform:rotateY(-90deg);background:linear-gradient(180deg,#c8b089,#a38d6b 64%,#294b53 65% 79%,#263332 79%);border:1px solid #dab888}
+.cab .endface::after{content:"";position:absolute;right:17%;top:19%;width:57%;height:36%;background:linear-gradient(155deg,#a0c6b8 4%,#638b94 24%,#375f6c 27% 47%,#214456 49%);border:1px solid #587a81;border-radius:2px}
+.wagon::after{content:"";position:absolute;top:82%;left:99%;width:11%;height:9%;background:#b6a48b}.cab .endface::before{content:"";position:absolute;bottom:19%;right:14%;width:25%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 25% 53%,#ffe0a7 20%,transparent 30%),radial-gradient(circle at 75% 53%,#ffe0a7 20%,transparent 30%);box-shadow:none;height:15%}
+.finder{position:absolute;z-index:1;top:34%;left:24%;width:35%;height:25%;overflow:visible;pointer-events:none;opacity:0;transform:scale(1.028);transition:opacity 165ms ease,transform 165ms ease}
+.finder path{fill:none;stroke:#ffddb4;stroke-width:1.8px;vector-effect:non-scaling-stroke;opacity:.80;stroke-linejoin:round}
+.landscape[data-arrived="3"] .finder{opacity:.83;transform:none}
+@media(max-width:24rem){.finder path{stroke-width:1.2px}}
+
+/* Decorative labels are outside the projected art. */
+.scene-top,.rail-notes{position:absolute;z-index:3;inset-inline:3.7%;display:flex;justify-content:space-between;align-items:center;gap:.45rem;color:#fce5b6;font:690 .73rem/1.15 var(--mono);pointer-events:none}
+.scene-top{top:6%}.scene-top>#destination{background:#142b35db;border:1px solid #cfbf9499;padding:.38rem .45rem;border-radius:.22rem}.scene-loc{color:#fff0d2;text-shadow:0 0 4px #142b35,0 0 9px #142b35}
+.rail-notes{bottom:6%}.scene-top span,.rail-notes span{white-space:nowrap}
+.line-dots{position:relative;display:flex;justify-content:space-between;width:45%;height:13px;align-items:center}
+.line-dots::before{content:"";position:absolute;left:.25rem;right:.25rem;top:50%;height:1px;background:#a8b3ad}
+.line-pulse{position:absolute;inset:0 .25rem;transform:translate3d(var(--line-progress),0,0);transition:transform var(--ride-time) var(--travel);z-index:2}.line-pulse b{position:absolute;left:0;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;background:#ffe1a1;box-shadow:0 0 10px 2px #f5dba384}
+.line-dots i{width:9px;height:9px;border:1px solid #e7d1aa;background:#273f48;border-radius:50%;z-index:1}
+.ride-foot{border-top:1px solid #42585c;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.63rem .82rem}
+.button{min-width:0;min-height:46px;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;text-wrap:balance;border:1px solid #6d8588;border-radius:.29rem;background:transparent;color:#e3efec;font-weight:735;padding:.49rem .8rem;font-size:.96rem;line-height:1.16;text-align:center}
+.button.next{border:none;background:#f9da97;color:#162b34}.button.next:hover{background:#ffe7ac}.button.previous:hover:enabled{background:#2c424a}.button.previous:disabled{opacity:.55;cursor:default}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 1rem;color:var(--muted);padding:.74rem 0 1rem;font-size:.92rem}.foot p{margin:0}
+/* The scenery comes to rest at each stop. No frame loop or idle animation. */
+.landscape:not([data-moving]) :is(.train-run,.train,.city-far,.district,.sun,.sleepers,.line-pulse,.trackside){transition:none}
+.landscape[data-moving] .station-art[data-blending]{visibility:visible}
+.landscape:not([data-ready]) .finder,.landscape:not([data-ready]) .trackside i::after,.landscape:not([data-ready]) .car .side i::after{transition:none}
+.landscape[data-moving] .trackside i::after{transition:none}
+@media(max-width:59rem){.frame{width:calc(100% - 2rem)}.line-name{padding-inline:.66rem}.landscape{min-height:270px}.route a{font-size:.95rem}}
+@media(max-width:44rem){
+  .mast{min-height:54px;flex-wrap:wrap}.mast nav{min-width:0;flex-wrap:wrap;justify-content:flex-end;margin-inline-start:auto}.welcome,.deck{grid-template-columns:minmax(0,1fr)}.deck{grid-template-areas:'scene' 'story'}.welcome{gap:.75rem;padding:1.22rem 0 1.18rem}
+  .welcome h1{font-size:clamp(3rem,11.1vw,5.25rem);margin:.39rem 0 0;text-wrap:initial}
+  .welcome p.intro,.intro p{max-width:48ch;line-height:1.33}.stories{min-height:0;border-right:0;border-top:1px solid #42585c}
+  .story h2{max-width:none;margin:.38rem 0 .45rem}.story p.detail{margin-top:.39rem}.landscape{min-height:0;aspect-ratio:1.69}
+  .platform{grid-template-columns:1fr}.line-name{min-height:39px;padding-block:.34rem;font-size:.86rem;border-bottom:1px solid #43595f}
+  .route a:first-child{border-left:0}.route a{gap:.2rem;padding-inline:.24rem}.route i{display:none}.ride-foot{padding:.54rem .63rem}
+  .scene-top,.rail-notes{font-size:.63rem}.scene-loc{font-size:.57rem}
+}
+@media(max-width:24rem){.welcome{padding-block:.95rem .8rem;gap:.6rem}.eyebrow-prefix{display:none}.welcome h1{font-size:clamp(1.9rem,11.6vw,2.875rem)}.landscape{min-height:184px}.rail-notes{bottom:2.5%}.frame{width:calc(100% - 1.25rem)}.route a{font-size:.86rem}.mast nav{gap:.64rem}.line-name{min-height:34px}.button{font-size:.89rem;padding-inline:.59rem}.eyebrow,.station{font-size:.72rem}}
+@media(min-width:66rem){
+ .landscape{--roll:-6deg}
+ .landscape[data-stop="1"]{--roll:-8.35deg}
+ .landscape[data-stop="2"]{--roll:-3.75deg}
+ .landscape[data-stop="3"]{--roll:-7.25deg}
+}
+
+@media(prefers-reduced-motion:reduce){.landscape,.landscape *,.landscape *::after{transition:none!important}}
+@media(forced-colors:active){.button,.ticket-mark,.car{border:1px solid ButtonText}.route a[aria-current]{outline:2px solid Highlight;outline-offset:-4px}}
+
+/* Keep the earlier portfolio's fast reading mode. It shares the same stories and URLs. */
+.line-tools{display:flex;align-items:center;min-width:0;padding-inline:.65rem;gap:.55rem}
+.line-tools .line-name{padding-inline:0;flex:1;min-width:0}
+.read-mode{flex:none;min-height:44px;padding:.22rem .51rem;border:0;border-radius:.23rem;background:transparent;color:#d9e9e8;text-decoration:underline;text-decoration-color:#789097;text-underline-offset:3px;font-size:.9rem;font-weight:730;white-space:nowrap}
+.read-mode:hover,.read-mode[aria-pressed="true"]{color:#ffe3a3;background:#233942}
+.read-mode[aria-pressed="true"]{text-decoration-color:#ffe3a3;text-decoration-thickness:2px}
+.read-mode:focus-visible{outline-offset:-3px}
+.platform{grid-template-columns:minmax(180px,.91fr) minmax(0,3.15fr)}
+.story{position:relative;overflow-wrap:anywhere}
+.legacy-anchor{position:absolute;inset-block-start:0;inset-inline-start:0}
+#overview,#station-nav,#station-records,#station-view,.story,.legacy-anchor{scroll-margin-block:1rem}
+.story:focus-visible,#station-nav:focus-visible,#station-records:focus-visible{outline:2px solid #ffdc91;outline-offset:-4px}
+.story:focus-visible{outline-offset:5px}
+.ride[data-reading] .deck{display:block}
+.ride[data-reading] .stories{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(.8rem,2vw,1.5rem);border:0}
+.ride[data-reading] .story{padding:clamp(.75rem,2vw,1.3rem);border:1px solid #42585c;border-radius:.3rem;margin:0;min-height:100%;background:#14272e}
+.ride[data-reading] .story h2{max-width:23ch}
+@media(max-width:44rem){
+ .platform{grid-template-columns:minmax(0,1fr)}
+ .line-tools{border-bottom:1px solid #43595f;min-height:44px;padding-inline:.6rem}
+ .line-tools .line-name{min-height:0;border:0;padding-block:.25rem}
+ .ride[data-reading] .stories{grid-template-columns:minmax(0,1fr)}
+}
+@media(forced-colors:active){.read-mode[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-3px}}
+
+/* The scene names a destination while moving, then a station on arrival.
+   Shorten secondary decoration on phones and let zoomed labels reflow. */
+.landscape[data-moving] #destination::before{content:"TO ";color:#c6d5ce}
+.scene-top>#destination{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.scene-loc{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.line-dots{flex:1;min-width:1.5rem;max-width:45%}
+@media(max-width:44rem){.scene-wordmark{display:none}}
