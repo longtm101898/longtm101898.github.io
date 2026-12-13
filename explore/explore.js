@@ -29,7 +29,8 @@ const boardCaption = document.getElementById("board-caption");
 const announcement = document.getElementById("station-announcement");
 const recordLink = document.getElementById("current-record");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const startupLimit = 8000;
+const slowImportDelay = 8000;
+const mountTimeout = 8000;
 const preferenceKey = "long-station-list-view";
 
 let current = stationFromHash();
@@ -172,10 +173,14 @@ function stopped(controllerToDispose) {
   }
 }
 
-function cancelCurrent() {
-  requestId++;
+function clearDeadline() {
   window.clearTimeout(activeDeadline);
   activeDeadline = undefined;
+}
+
+function cancelCurrent() {
+  requestId++;
+  clearDeadline();
   const previous = controller;
   controller = null;
   stopped(previous);
@@ -198,11 +203,17 @@ async function loadScene() {
   const mountTarget = document.createElement("div");
   mountTarget.className = "scene-mount";
   container.append(mountTarget);
-  activeDeadline = window.setTimeout(() => showUnavailable(id, { reload: awaitingImport }), startupLimit);
+  // A slow module download shouldn't cancel a scene that can still load.
+  activeDeadline = window.setTimeout(() => {
+    if (id === requestId) status.textContent = "Still loading 3D. All stops are ready.";
+  }, slowImportDelay);
   try {
     const { mountScene } = await import("./scene.js");
     awaitingImport = false;
     if (id !== requestId) return;
+    clearDeadline();
+    // Once downloaded, the renderer gets its own timeout.
+    activeDeadline = window.setTimeout(() => showUnavailable(id), mountTimeout);
     const mounted = await mountScene(mountTarget, {
       initialStation: current,
       onSelect(station) {
@@ -221,8 +232,7 @@ async function loadScene() {
       showUnavailable(id);
       return;
     }
-    window.clearTimeout(activeDeadline);
-    activeDeadline = undefined;
+    clearDeadline();
     controller = mounted;
     setState("ready", "Interactive station");
     mounted.setStation(current, { instant: true });

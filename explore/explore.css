@@ -7,7 +7,7 @@
 }
 
 :root {
-  color-scheme: dark light;
+  color-scheme: dark;
   --space: #09151c;
   --chrome: #111f26;
   --rule: #3c4f54;
@@ -479,10 +479,17 @@ svg, img { display: block; max-width: 100%; }
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: .4rem 1rem;
   font-size: .85rem;
 }
-.site-footer a { text-underline-offset: .18em; }
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: .28em;
+  min-block-size: 44px;
+  text-underline-offset: .18em;
+}
 
 @media (max-width: 39.999rem) {
   .intro { gap: .45rem; padding-block: 1.4rem 1rem; }
