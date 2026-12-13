@@ -158,9 +158,13 @@
  .route a:nth-child(n+3){border-top:1px solid #3b535b}
 }
 
-/* Budget for the title and ride controls without flattening the scene more than necessary. */
-@media(min-width:66rem) and (max-height:53.75rem){
+/* Make room for the stacked toolbar on short windows; keep the scene at its usual ratio. */
+@media(min-width:56rem) and (max-height:47rem),(min-width:66rem) and (max-height:53.75rem){
  .welcome{padding-block:1.45rem 1.05rem}
+}
+
+/* Only the larger landscape needs a height budget on short laptops. */
+@media(min-width:66rem) and (max-height:53.75rem){
  .landscape{min-height:290px;max-height:clamp(300px,min(50vh,calc(100vh - 384px)),400px);max-height:clamp(300px,min(50svh,calc(100svh - 384px)),400px)}
 }
 
