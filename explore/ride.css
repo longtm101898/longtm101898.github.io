@@ -14,8 +14,8 @@
 .eyebrow .separator,.station span{color:#9f8480;margin-inline:.2em}
 .welcome h1{font-size:clamp(3.1rem,7.55vw,7.1rem);font-weight:810;letter-spacing:-.073em;line-height:.9;margin:.38rem 0 0;text-wrap:balance}
 .welcome h1 span{color:var(--accent)}
-.intro p{margin:0;color:var(--muted);font-size:clamp(1.03rem,1.59vw,1.24rem);line-height:1.38;max-width:37ch;text-wrap:pretty;padding-bottom:.2rem}
-.ride{border:1px solid #4a6267;border-radius:.62rem;overflow:hidden;background:#11242c;box-shadow:0 26px 80px #030c15a0}
+.intro p{margin:0;color:var(--muted);font-size:clamp(1.03rem,1.59vw,1.24rem);line-height:1.38;max-width:37ch;text-wrap:pretty;overflow-wrap:anywhere;padding-bottom:.2rem}
+.ride{container-type:inline-size;border:1px solid #4a6267;border-radius:.62rem;overflow:hidden;background:#11242c;box-shadow:0 26px 80px #030c15a0}
 .platform{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,3.15fr);align-items:stretch;min-height:61px;border-bottom:1px solid #4a6267}
 .line-name{display:flex;align-items:center;gap:.45rem;margin:0;padding:.5rem .8rem;font-weight:735;font-size:.9rem;line-height:1.14}
 .line-name span{display:grid;place-items:center;border-radius:50%;width:1.43rem;height:1.43rem;flex:none;font:800 .66rem/1 var(--mono);color:#17242b;background:#fae0a5}
@@ -25,7 +25,7 @@
 .route a:hover{background:#223943}.route a[aria-current]{background:#233942;color:#ffe3a3;box-shadow:inset 0 -3px #e9c57e}
 .route a:focus-visible{outline-offset:-5px}.route i{font:650 .67rem/1 var(--mono);color:inherit;font-style:normal;border:1px solid #80918c;border-radius:2px;padding:.17em .23em}
 .deck{display:grid;grid-template-columns:minmax(252px,.75fr) minmax(0,1.55fr);grid-template-areas:'story scene';min-width:0}
-.scene-panel{grid-area:scene;display:grid;grid-template:1fr auto / minmax(0,1fr);min-width:0}
+.scene-panel{grid-area:scene;display:grid;grid-template:auto auto / minmax(0,1fr);align-content:start;min-width:0}
 .stories{grid-area:story;background:#17272d;padding:clamp(1.03rem,2.35vw,1.95rem);border-right:1px solid #42585c;display:grid;align-items:center;min-width:0}
 .story + .story{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid #43575f}
 .story[hidden]+.story:not([hidden]){margin-top:0;padding-top:0;border-top:0}
@@ -94,9 +94,9 @@
 .line-dots::before{content:"";position:absolute;left:.25rem;right:.25rem;top:50%;height:1px;background:#a8b3ad}
 .line-pulse{position:absolute;inset:0 .25rem;transform:translate3d(var(--line-progress),0,0);transition:transform var(--ride-time) var(--travel);z-index:2}.line-pulse b{position:absolute;left:0;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;background:#ffe1a1;box-shadow:0 0 10px 2px #f5dba384}
 .line-dots i{width:9px;height:9px;border:1px solid #e7d1aa;background:#273f48;border-radius:50%;z-index:1}
-.ride-foot{border-top:1px solid #42585c;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.63rem .82rem}
+.ride-foot{border-top:1px solid #42585c;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.63rem .82rem}
 .button{min-width:0;min-height:46px;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;text-wrap:balance;border:1px solid #6d8588;border-radius:.29rem;background:transparent;color:#e3efec;font-weight:735;padding:.49rem .8rem;font-size:.96rem;line-height:1.16;text-align:center}
-.button.next{border:none;background:#f9da97;color:#162b34}.button.next:hover{background:#ffe7ac}.button.previous:hover:enabled{background:#2c424a}.button.previous:disabled{opacity:.55;cursor:default}
+.button.next{margin-inline-start:auto;border:none;background:#f9da97;color:#162b34}.button.next:hover{background:#ffe7ac}.button.previous:hover:enabled{background:#2c424a}.button.previous:disabled{opacity:.55;cursor:default}
 .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 1rem;color:var(--muted);padding:.74rem 0 1rem;font-size:.92rem}.foot p{margin:0}
 /* The scenery comes to rest at each stop. No frame loop or idle animation. */
 .landscape:not([data-moving]) :is(.train-run,.train,.city-far,.district,.sun,.sleepers,.line-pulse,.trackside){transition:none}
@@ -122,12 +122,11 @@
 }
 
 @media(prefers-reduced-motion:reduce){.landscape,.landscape *,.landscape *::after{transition:none!important}}
-@media(forced-colors:active){.button,.ticket-mark,.car{border:1px solid ButtonText}.route a[aria-current]{outline:2px solid Highlight;outline-offset:-4px}}
 
 /* Keep the earlier portfolio's fast reading mode. It shares the same stories and URLs. */
-.line-tools{display:flex;align-items:center;min-width:0;padding-inline:.65rem;gap:.55rem}
-.line-tools .line-name{padding-inline:0;flex:1;min-width:0}
-.read-mode{flex:none;min-height:44px;padding:.22rem .51rem;border:0;border-radius:.23rem;background:transparent;color:#d9e9e8;text-decoration:underline;text-decoration-color:#789097;text-underline-offset:3px;font-size:.9rem;font-weight:730;white-space:nowrap}
+.line-tools{display:flex;flex-wrap:wrap;align-items:center;min-width:0;padding-inline:.65rem;gap:.55rem}
+.line-tools .line-name{padding-inline:0;flex:1 1 8em;min-width:0;overflow-wrap:anywhere}
+.read-mode{flex:none;min-height:44px;max-width:100%;margin-inline-start:auto;padding:.22rem .51rem;border:0;border-radius:.23rem;background:transparent;color:#d9e9e8;text-decoration:underline;text-decoration-color:#789097;text-underline-offset:3px;font-size:.9rem;font-weight:730;overflow-wrap:anywhere}
 .read-mode:hover,.read-mode[aria-pressed="true"]{color:#ffe3a3;background:#233942}
 .read-mode[aria-pressed="true"]{text-decoration-color:#ffe3a3;text-decoration-thickness:2px}
 .read-mode:focus-visible{outline-offset:-3px}
@@ -147,7 +146,31 @@
  .line-tools .line-name{min-height:0;border:0;padding-block:.25rem}
  .ride[data-reading] .stories{grid-template-columns:minmax(0,1fr)}
 }
-@media(forced-colors:active){.read-mode[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-3px}}
+/* Let the toolbar respond to its available width and text size. */
+@container (max-width:56rem){
+ .platform{grid-template-columns:minmax(0,1fr)}
+ .line-tools{border-bottom:1px solid #43595f}
+}
+@container (max-width:16.5rem){
+ .route{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .route a{padding-inline:.125rem}
+ .route a:nth-child(odd){border-left:0}
+ .route a:nth-child(n+3){border-top:1px solid #3b535b}
+}
+
+/* Budget for the title and ride controls without flattening the scene more than necessary. */
+@media(min-width:66rem) and (max-height:53.75rem){
+ .welcome{padding-block:1.45rem 1.05rem}
+ .landscape{min-height:290px;max-height:clamp(300px,min(50vh,calc(100vh - 384px)),400px);max-height:clamp(300px,min(50svh,calc(100svh - 384px)),400px)}
+}
+
+@media(forced-colors:active){
+ .button,.ticket-mark,.car{border:1px solid ButtonText}
+ .route a[aria-current]{outline:2px solid Highlight;outline-offset:-4px}
+ .route a[aria-current]>span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+ .read-mode[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-3px}
+ .route a:focus-visible,.read-mode:focus-visible{outline:3px dashed CanvasText;outline-offset:-5px}
+}
 
 /* The scene names a destination while moving, then a station on arrival.
    Shorten secondary decoration on phones and let zoomed labels reflow. */
