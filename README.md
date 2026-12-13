@@ -5,7 +5,7 @@ Personal portfolio hosted at [https://longtm101898.github.io/](https://longtm101
 ## Files
 
 - `index.html`: the classic portfolio, including its styles and the theme toggle script.
-- `explore/`: Long Station, the optional interactive portfolio. Its HTML and poster work without JavaScript or WebGL.
+- `explore/`: **A Ride with Long**, a short interactive introduction to Long's life and interests. The train uses CSS 3D; there is no WebGL, build step, or third-party script.
 - `Long-Tran-CV.pdf`: the downloadable CV linked from the page.
 - `fonts/`: the self-hosted Atkinson Hyperlegible Next font (latin subset) and its OFL licence.
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: site icons.
@@ -16,16 +16,16 @@ Personal portfolio hosted at [https://longtm101898.github.io/](https://longtm101
 
 ## Local preview
 
-Run `python3 -m http.server 8000` from this directory. Open <http://localhost:8000/> for the classic portfolio, or <http://localhost:8000/explore/> for Long Station. There is no build step.
+Run `python3 -m http.server 8000` from this directory. Open <http://localhost:8000/> for the classic portfolio, or <http://localhost:8000/explore/> for the ride. There is no build step.
 
-Long Station keeps its station content in HTML. The module adds the 3D view and camera poses for the station links; the classic portfolio does not load the module. The renderer is [vendored locally](explore/THIRD_PARTY_NOTICES.md). Keep the two Three.js files on the same release when updating them.
+The route links advance the CSS 3D train and reveal a short story immediately. A stop can be selected any time; new scenery blends from the current frame around the midpoint of the train's travel, and the arrival light follows when it stops. A reserved scrollbar gutter keeps the scene steady where supported. Nothing animates while waiting at a platform. Read all stops hides the train and remembers that tab's preference. All four stories and their native links remain available with JavaScript disabled.
 
-Before publishing an update to Long Station, check:
+Before publishing a ride update, check:
 
-- The classic home page, case and CV links still work and make no requests to `/explore/` until selected.
-- All three routes work by click, touch and keyboard, including a direct URL and browser Back/Forward.
-- List view, JavaScript disabled, unavailable WebGL and reduced motion all leave the station links and CV accessible.
-- The 3D scene draws on a phone and desktop, with no horizontal overflow and no extra network origin.
+- The classic home page, case, CV and Contact links still work and do not fetch the ride until visitors follow its link.
+- All four stops work by pointer and keyboard, and direct links plus Back/Forward restore the right stop. Older links to #overview, #work, #lab and #outside-work still resolve.
+- The reading view and no-JavaScript view leave all four stories readable. Reduce Motion and unsupported animation APIs switch without motion.
+- The scene draws with its same-origin atlas on a phone and desktop, without horizontal overflow or external runtime requests.
 
 ## Deployment
 

@@ -1,180 +1,102 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="color-scheme" content="dark">
-    <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#09151c">
-    <meta name="description" content="Three stops through Long Tran’s work, personal projects, and life away from the keyboard. An optional 3D companion to the portfolio.">
-    <title>Long Station | Long Tran</title>
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./explore.css">
-    <script type="module" src="./explore.js"></script>
-  </head>
-  <body>
-    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icon-definitions" aria-hidden="true">
-      <symbol id="icon-arrow" viewBox="0 0 16 16">
-        <path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="icon-down" viewBox="0 0 16 16">
-        <path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="icon-route" viewBox="0 0 16 16">
-        <path d="M3 4v8m0-4h10m-4-3 4 3-4 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-    </svg>
-    <a class="skip-link" href="#station-nav">Skip to station navigation</a>
-    <header class="top">
-      <div class="top-inner wrap">
-        <a class="brand" href="../">
-          <svg aria-hidden="true" class="brand-mark" viewBox="0 0 28 28" fill="none">
-            <path d="M5.5 19.5v-10a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v10M4.5 19.5h19M8 20l-2 3m14-3 2 3M9 10h10M9 14.5h.01m9.99 0h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span>Long Tran <small>Personal atlas</small></span>
-          <span class="sr-only">(classic portfolio)</span>
-        </a>
-        <nav class="utilities" aria-label="Portfolio links">
-          <a href="../" class="classic-link">Portfolio</a>
-          <a class="cv-link" href="../Long-Tran-CV.pdf">CV<span class="sr-only"> (PDF)</span></a>
-          <a class="contact-link" href="../#contact">Contact <svg aria-hidden="true" class="ui-icon" viewBox="0 0 16 16"><use href="#icon-arrow"/></svg></a>
-        </nav>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c1922">
+<meta name="description" content="Meet Long Tran on a small 3D train ride through his life, work and interests.">
+<title>A Ride with Long | Long Tran</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ride.css?v=371e4f8961ad"><script defer src="ride.js?v=482f0fcf2212"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast frame">
+  <a class="identity" href="../"><span class="ticket-mark" aria-hidden="true">LT</span> Long Tran</a>
+  <nav aria-label="Quick links"><a href="../Long-Tran-CV.pdf">CV (PDF)</a><a href="../#contact">Contact</a></nav>
+</header>
+<main id="main" class="frame" tabindex="-1">
+  <section class="welcome" id="overview" aria-labelledby="name">
+    <div><p class="eyebrow"><span class="eyebrow-prefix">THE PERSONAL LINE <span class="separator" aria-hidden="true">/</span> </span>HO CHI MINH CITY</p><h1 id="name">A ride with <span>Long.</span></h1></div>
+    <div class="intro"><p>I’m Long Tran, a full-stack engineer in Ho Chi Minh City. Away from my desk, I walk cities with a camera and practise Mandarin to get around on trips.</p></div>
+  </section>
+  <section class="ride" aria-label="A ride through Long’s story" id="ride">
+    <div class="platform">
+      <div class="line-tools">
+        <p class="line-name"><span aria-hidden="true">LT</span> The personal line</p>
+        <button class="read-mode" type="button" id="read-mode" aria-label="Read all stops" aria-pressed="false" aria-controls="station-records" hidden>Read all</button>
       </div>
-    </header>
-
-    <main class="wrap" id="main">
-      <section class="intro" id="overview" aria-labelledby="station-title">
-        <div class="intro-hero">
-          <p class="eyebrow"><span class="status-light" aria-hidden="true"></span> Saigon <span class="intro-divider" aria-hidden="true">/</span> Personal line 01</p>
-          <h1 id="station-title">Long <em>Station</em><span aria-hidden="true">.</span></h1>
-        </div>
-        <div class="intro-copy">
-          <p>I’m Long, a full-stack engineer in Ho Chi Minh City. Three stops for what I build, what I tinker with, and life off the screen.</p>
-          <a class="mobile-jump" href="#station-nav">Choose a stop <svg aria-hidden="true" class="ui-icon" viewBox="0 0 16 16"><use href="#icon-down"/></svg></a>
-        </div>
-      </section>
-
-      <section class="atlas" aria-label="Explore the station">
-        <div class="viewport" id="station-view" role="group" aria-label="Station view" tabindex="-1" data-scene-status="poster">
-          <div class="window-bar" aria-hidden="true">
-            <div><span class="beacon"></span> STATION VIEW</div>
-            <div class="scene-hint">
-              <span class="scene-hint-pointer">Select a platform to travel</span>
-              <span class="scene-hint-touch">Tap a platform to travel</span>
-            </div>
-            <div class="window-coordinate">SGN <span>·</span> 10.82° N</div>
-          </div>
-          <div class="scene-frame" data-scene-status="poster">
-            <img id="station-poster" src="./station-poster.svg" width="960" height="598" alt="">
-            <div id="station-scene" aria-hidden="true"></div>
-          </div>
-          <div class="window-footer">
-            <span><span class="status-dot" aria-hidden="true"></span><span id="scene-status" role="status">Station illustration</span></span>
-            <div class="scene-actions">
-              <button type="button" id="retry-scene" hidden>Retry 3D</button>
-              <button type="button" id="list-view-toggle" aria-pressed="false" hidden>List view</button>
-            </div>
-          </div>
-        </div>
-
-        <nav class="route-board" id="station-nav" aria-labelledby="routes-title" tabindex="-1">
-          <div class="board-header">
-            <div class="board-kicker"><svg aria-hidden="true" class="ui-icon" viewBox="0 0 16 16"><use href="#icon-route"/></svg> Route map</div>
-            <h2 id="routes-title">Choose a stop.</h2>
-            <p id="board-caption">A short ride through three corners of my world.</p>
-          </div>
-          <ul class="routes">
-            <li>
-              <a class="route route-overview" href="#overview" data-station="overview">
-                <span class="route-badge" aria-hidden="true">00</span>
-                <span class="route-copy"><strong>Overview</strong><small>Start at the concourse</small></span>
-                <svg aria-hidden="true" class="ui-icon route-arrow" viewBox="0 0 16 16"><use href="#icon-arrow"/></svg>
-              </a>
-            </li>
-            <li>
-              <a class="route route-work" href="#work" data-station="work">
-                <span class="route-badge" aria-hidden="true">01</span>
-                <span class="route-copy"><strong>Work</strong><small>Engineering for real people</small></span>
-                <svg aria-hidden="true" class="ui-icon route-arrow" viewBox="0 0 16 16"><use href="#icon-arrow"/></svg>
-              </a>
-            </li>
-            <li>
-              <a class="route route-lab" href="#lab" data-station="lab">
-                <span class="route-badge" aria-hidden="true">02</span>
-                <span class="route-copy"><strong>Lab</strong><small>Things built after hours</small></span>
-                <svg aria-hidden="true" class="ui-icon route-arrow" viewBox="0 0 16 16"><use href="#icon-arrow"/></svg>
-              </a>
-            </li>
-            <li>
-              <a class="route route-outside" href="#outside-work" data-station="outside-work">
-                <span class="route-badge" aria-hidden="true">03</span>
-                <span class="route-copy"><strong>Outside Work</strong><small>Notes from the road</small></span>
-                <svg aria-hidden="true" class="ui-icon route-arrow" viewBox="0 0 16 16"><use href="#icon-arrow"/></svg>
-              </a>
-            </li>
-          </ul>
-          <svg class="board-schematic" aria-hidden="true" viewBox="0 0 252 85" fill="none">
-            <path d="M20 68h213M20 44h213M20 20h213" stroke="#c5baa3" stroke-width=".8" stroke-dasharray="1 4"/>
-            <path class="diagram-work" d="M38 44h42l25-24h88" stroke="#34775f" stroke-width="2" stroke-linejoin="round"/>
-            <path class="diagram-lab" d="M38 44h155" stroke="#a76410" stroke-width="2"/>
-            <path class="diagram-outside" d="M38 44h42l25 24h88" stroke="#a34e40" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="38" cy="44" r="7" fill="#f4efdf" stroke="#2d4941" stroke-width="2"/>
-            <circle cx="193" cy="20" r="5" fill="#92ddb6" stroke="#34775f"/>
-            <circle cx="193" cy="44" r="5" fill="#f6c578" stroke="#a76410"/>
-            <circle cx="193" cy="68" r="5" fill="#f3a191" stroke="#a34e40"/>
-            <g fill="#38554a" font-family="monospace" font-size="8">
-              <text x="23" y="31">00</text><text x="205" y="23">01</text><text x="205" y="47">02</text><text x="205" y="71">03</text>
-            </g>
+      <nav class="route" id="station-nav" aria-label="Stops" tabindex="-1">
+        <a href="#meet" data-stop="0"><i aria-hidden="true">01</i><span>Meet me</span></a>
+        <a href="#journey" data-stop="1"><i aria-hidden="true">02</i><span>My journey</span></a>
+        <a href="#curious" data-stop="2"><i aria-hidden="true">03</i><span>Curiosity</span></a>
+        <a href="#outside" data-stop="3"><i aria-hidden="true">04</i><span>Outside work</span></a>
+      </nav>
+    </div>
+    <div class="deck">
+      <div class="scene-panel" id="station-view">
+        <div class="landscape" id="landscape" data-stop="0" data-arrived="0" aria-hidden="true">
+          <div class="starfield"></div><div class="sun"></div>
+          <div class="range"></div>
+          <svg class="city city-far" viewBox="0 0 900 300" preserveAspectRatio="none">
+            <path class="far" d="M0 287v-76h29v-27h22v-26h29v46h31v-45h23v-16h33v27h32v-64h20v-24h15v24h20v51h38v-24h44v-28h49v44h34v-54h37v-15h19v15h28v79h30v-62h33v22h25v-44h31v43h34v-35h19v-50h13v-19h9v19h12v53h25v25h22v-45h30v-18h15v18h33v33h36v-28h45v34h39v-28h30v68h41v54Z"/>
           </svg>
-          <div class="board-footer">
-            <span class="board-position">YOU ARE AT <strong id="current-station">OVERVIEW</strong></span>
-            <button type="button" id="view-station-scene" class="view-scene" aria-controls="station-view" hidden>View scene <svg aria-hidden="true" class="ui-icon icon-up" viewBox="0 0 16 16"><use href="#icon-down"/></svg></button>
-            <a id="current-record" href="#station-records">Read the stops <svg aria-hidden="true" class="ui-icon" viewBox="0 0 16 16"><use href="#icon-down"/></svg></a>
+          <div class="district" aria-hidden="true">
+            <svg class="station-art city-waterfront" viewBox="0 0 900 500" preserveAspectRatio="none"><use href="station-art.svg?v=539f174cb79a#city-waterfront"/></svg>
+            <svg class="station-art two-lines" viewBox="0 0 900 500" preserveAspectRatio="none"><use href="station-art.svg?v=539f174cb79a#two-lines"/></svg>
+            <svg class="station-art ticket-hall" viewBox="0 0 900 500" preserveAspectRatio="none"><use href="station-art.svg?v=539f174cb79a#ticket-hall"/></svg>
+            <svg class="station-art night-street" viewBox="0 0 900 500" preserveAspectRatio="none"><use href="station-art.svg?v=539f174cb79a#night-street"/></svg>
           </div>
-          <p class="sr-only" id="station-announcement" aria-live="polite"></p>
-        </nav>
-      </section>
-
-      <section class="station-records" id="station-records" aria-labelledby="records-title" tabindex="-1">
-        <div class="records-heading">
-          <p class="eyebrow"><span class="records-line" aria-hidden="true"></span> Field notes</p>
-          <h2 id="records-title">At the stops</h2>
+          <div class="rail-floor"><div class="sleepers"></div><i></i><i></i></div>
+          <div class="trackside"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="train-run"><div class="train" id="train">
+            <div class="car wagon"><div class="roof"></div><div class="gear"><span><i></i><i></i></span><span><i></i><i></i></span></div><div class="side"><b>LONG</b><i></i><i></i><i></i></div><div class="endface"></div></div>
+            <div class="car wagon"><div class="roof"></div><div class="gear"><span><i></i><i></i></span><span><i></i><i></i></span></div><div class="side"><i></i><i></i><i></i><b>LT</b></div><div class="endface"></div></div>
+            <div class="car cab"><div class="roof"></div><div class="gear"><span><i></i><i></i></span><span><i></i><i></i></span></div><div class="side"><i></i><i></i><i></i><b>01</b></div><div class="endface"></div></div>
+          </div></div>
+          <svg class="finder" viewBox="0 0 120 60" preserveAspectRatio="none">
+            <path d="M0 13V0h17m86 0h17v13m0 34v13h-17M17 60H0V47"/>
+          </svg>
+          <div class="scene-top"><span id="destination">MEET ME</span><span class="scene-loc">SAIGON<span class="scene-wordmark"> · PERSONAL LINE</span></span></div>
+          <div class="rail-notes"><span>SGN</span><div class="line-dots"><div class="line-pulse"><b></b></div><i></i><i></i><i></i><i></i></div><span id="station-count">01 / 04</span></div>
         </div>
-        <div class="record-grid">
-          <article class="record record-work" id="work" data-stop-panel="work" tabindex="-1" aria-labelledby="work-title">
-            <p class="record-kicker"><span>01</span> Work</p>
-            <h3 id="work-title">Make the important things work.</h3>
-            <p>On IWorkForNSW, I improved keyboard navigation and screen-reader support and helped validate three applicant tracking integrations. The work took me from the web interface to APIs and recruitment data.</p>
-            <ul class="record-links">
-              <li><a href="../#case-iworkfornsw">Read the IWorkForNSW case <svg aria-hidden="true" class="ui-icon" viewBox="0 0 16 16"><use href="#icon-arrow"/></svg></a></li>
-            </ul>
-          </article>
-
-          <article class="record record-lab" id="lab" data-stop-panel="lab" tabindex="-1" aria-labelledby="lab-title">
-            <p class="record-kicker"><span>02</span> Lab</p>
-            <h3 id="lab-title">Follow a question until it becomes a project.</h3>
-            <p>Can I make Mandarin practice feel useful on day one? That's Tīng. What will the planned Ho Chi Minh City metro network look like? I made an interactive map to find out.</p>
-            <ul class="record-links">
-              <li><a href="https://ting-mandarin.longtm101898.workers.dev/">Try Tīng <svg aria-hidden="true" class="ui-icon" viewBox="0 0 16 16"><use href="#icon-arrow"/></svg></a></li>
-              <li><a href="https://hcmc-metro-2030-map.vercel.app/">Open the HCMC Metro map <svg aria-hidden="true" class="ui-icon" viewBox="0 0 16 16"><use href="#icon-arrow"/></svg></a></li>
-            </ul>
-          </article>
-
-          <article class="record record-outside" id="outside-work" data-stop-panel="outside-work" tabindex="-1" aria-labelledby="outside-title">
-            <p class="record-kicker"><span>03</span> Outside Work</p>
-            <h3 id="outside-title">Take the long way.</h3>
-            <p>A street, a station, a good stretch of light. I keep a travel photo gallery for the things I'd miss if I were in a hurry.</p>
-            <ul class="record-links">
-              <li><a href="https://travel-gallery-mu.vercel.app/">Open the Travel Gallery <svg aria-hidden="true" class="ui-icon" viewBox="0 0 16 16"><use href="#icon-arrow"/></svg></a></li>
-            </ul>
-          </article>
+        <div class="ride-foot" id="ride-controls" role="group" aria-label="Ride controls" hidden>
+          <button class="button previous" type="button" id="previous" aria-label="Previous stop" disabled>Previous</button>
+          <button class="button next" type="button" id="next">Next: My journey</button>
         </div>
-      </section>
-    </main>
-
-    <footer class="site-footer wrap">
-      <span>Long Station <span aria-hidden="true">/</span> A companion to the portfolio.</span>
-      <a href="../">Back to the classic portfolio <svg aria-hidden="true" class="ui-icon" viewBox="0 0 16 16"><use href="#icon-arrow"/></svg></a>
-    </footer>
-  </body>
+      </div>
+      <div class="stories" id="station-records" tabindex="-1">
+        <article class="story" id="meet" tabindex="-1" aria-labelledby="meet-title">
+          <span class="legacy-anchor" id="work" aria-hidden="true"></span>
+          <p class="station">STOP 01 OF 04 <span aria-hidden="true">/</span> MEET ME</p>
+          <h2 id="meet-title">What I do today.</h2>
+          <p>I work at AdNeo on IWorkForNSW, the NSW Government’s recruitment platform. My work spans the websites people use and the systems that keep them running.</p>
+          <p class="detail"><a href="../#case-iworkfornsw">More about my work</a></p>
+        </article>
+        <article class="story" id="journey" tabindex="-1" aria-labelledby="journey-title">
+          <p class="station">STOP 02 OF 04 <span aria-hidden="true">/</span> MY JOURNEY</p>
+          <h2 id="journey-title">From mobile to full stack.</h2>
+          <p>I graduated in IT in 2020 through FPT Education in partnership with the University of Greenwich. I started with websites and mobile apps. Over time, building the systems behind them became part of my work too.</p>
+        </article>
+        <article class="story" id="curious" tabindex="-1" aria-labelledby="curious-title">
+          <span class="legacy-anchor" id="lab" aria-hidden="true"></span>
+          <p class="station">STOP 03 OF 04 <span aria-hidden="true">/</span> CURIOSITY</p>
+          <h2 id="curious-title">Could I ask for a ticket in Mandarin?</h2>
+          <p>For travel, I wanted to ask for a ticket or order food before learning to write characters. I made Tīng to practise listening and speaking a little each day.</p>
+          <p class="detail"><a href="https://ting-mandarin.longtm101898.workers.dev/">Try a Tīng lesson</a></p>
+        </article>
+        <article class="story" id="outside" tabindex="-1" aria-labelledby="outside-title">
+          <span class="legacy-anchor" id="outside-work" aria-hidden="true"></span>
+          <p class="station">STOP 04 OF 04 <span aria-hidden="true">/</span> OUTSIDE WORK</p>
+          <h2 id="outside-title">I like seeing a city on foot.</h2>
+          <p>A street, a station, a good stretch of light. I keep a travel photo gallery for the details I’d otherwise miss.</p>
+          <p class="detail"><a href="https://travel-gallery-mu.vercel.app/">Visit my photo gallery</a></p>
+        </article>
+      </div>
+    </div>
+    <p role="status" id="announcement" class="sr"></p>
+  </section>
+</main>
+<footer class="frame foot"><p>Long Tran <span aria-hidden="true">·</span> Ho Chi Minh City</p><a href="../">Classic portfolio</a></footer>
+</body>
 </html>
