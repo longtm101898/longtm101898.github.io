@@ -203,8 +203,9 @@
     const revision=++focusRevision;
     const active=document.activeElement;
     const focus=fromHistory&&isDocumentFocus(active)?rememberedFocus:active;
+    const replacesPrevious=i===0&&focus===prev;
     const focusTarget=!reading&&i!==current&&panels[current].contains(focus)?anchors[i]:
-      i===0&&focus===prev?next:fromHistory&&isRideControl(focus)?focus:null;
+      replacesPrevious?next:fromHistory&&isRideControl(focus)?focus:null;
     current=i;
     panels.forEach((p,n)=>{p.hidden=!reading&&i!==n;});
     anchors.forEach((a,n)=>{if(i===n)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
@@ -214,11 +215,13 @@
     prev.disabled=i===0;
     goScene(i,announce&&!reading);
     if(focusTarget){
-      if(!fromHistory)focusTarget.focus({preventScroll:true});
+      const moveFocus=()=>{
+        if(replacesPrevious)focusRideControl(next);
+        else focusTarget.focus({preventScroll:true});
+      };
+      if(!fromHistory)moveFocus();
       else requestAnimationFrame(()=>{
-        if(revision===focusRevision&&isDocumentFocus(document.activeElement)){
-          focusTarget.focus({preventScroll:true});
-        }
+        if(revision===focusRevision&&isDocumentFocus(document.activeElement))moveFocus();
       });
     }
     if(announce)status.textContent='Stop '+(i+1)+' of 4: '+titles[i]+'. '+panels[i].querySelector('h2').textContent;
@@ -253,6 +256,21 @@
     if(!plainClick(e))return;
     e.preventDefault();go(i,true);
   });
+  const route=document.getElementById('station-nav');
+  route.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.isComposing||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    const active=document.activeElement;
+    const i=anchors.indexOf(active);
+    if(i<0||e.target!==active)return;
+    const logicalDirection=getComputedStyle(route).direction==='rtl'?-1:1;
+    const target=i+(e.key==='ArrowRight'?1:-1)*logicalDirection;
+    if(!anchors[target])return;
+    e.preventDefault();
+    // Read all preserves the reader's place until Enter follows the focused link.
+    if(!reading)go(target);
+    focusRideControl(anchors[target]);
+  });
   // Skip/Home are reading shortcuts, not new entries in the route history.
   // Keep native #main targets intact for visitors without JavaScript.
   document.querySelector('a[href="#main"]').addEventListener('click',e=>{
@@ -265,9 +283,24 @@
     applyReading(true);
     try {sessionStorage.setItem(preference,reading?'yes':'no');} catch {/* Reading still works. */}
   });
+  function focusRideControl(control){
+    control.focus({preventScroll:true});
+    const bounds=control.getBoundingClientRect();
+    const viewport=window.visualViewport;
+    const top=viewport?.offsetTop??0, left=viewport?.offsetLeft??0;
+    const bottom=top+(viewport?.height??window.innerHeight);
+    const right=left+(viewport?.width??window.innerWidth);
+    if(bounds.top<top||bounds.bottom>bottom||bounds.left<left||bounds.right>right){
+      control.scrollIntoView({block:'nearest',inline:'nearest'});
+    }
+  }
   next.addEventListener('click',()=>go((current+1)%chapters.length));
   prev.addEventListener('click',()=>{
-    if(current>0){const returnsToFirst=current===1;go(current-1);if(returnsToFirst)next.focus({preventScroll:true});}
+    if(current===0)return;
+    const returnsToFirst=current===1;
+    go(current-1);
+    // Previous becomes disabled at Meet; the wrapped Next row may be off-screen.
+    if(returnsToFirst&&document.activeElement!==next)focusRideControl(next);
   });
   const update=()=>{const i=getStop();if(i!==current)setStop(i,true,true);};
   window.addEventListener('popstate',update);
